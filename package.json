@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "node --test",
-    "standalone": "npm run build && node scripts/standalone.mjs"
+    "standalone": "vite build && node scripts/standalone.mjs && node scripts/prerender.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

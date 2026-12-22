@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fetchCatalog, validateCatalog, projectIdFromHash, selectProjects } from '../src/services/catalog.js';
 import { chapterAt, chapters } from '../src/journey/chapters.js';
 import { waypoints } from '../src/journey/paths.js';
+import { headTags, parseSiteUrl, sitemap } from '../scripts/head.mjs';
 
 const readJson = (file) => JSON.parse(readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'));
 const catalog = readJson('projects.json');
@@ -82,4 +83,17 @@ test('each chapter can be reached by scrolling or selecting its marker', () => {
   assert.equal(chapterAt(1), chapters.length - 1);
   for (let i = 1; i < waypoints.length; i++) assert(waypoints[i][0] > waypoints[i - 1][0]);
   assert.deepEqual(waypoints.at(-1), [1, 1155, 723]);
+});
+
+test('search metadata uses one absolute address per language', () => {
+  assert.equal(parseSiteUrl(''), null);
+  assert.throws(() => parseSiteUrl('http://example.gr'));
+  const site = parseSiteUrl('https://example.gr');
+  assert.equal(site, 'https://example.gr/');
+  assert(headTags('el', site).includes('rel="canonical" href="https://example.gr/"'));
+  assert(headTags('en', site).includes('rel="canonical" href="https://example.gr/en/"'));
+  assert(!/canonical|hreflang|og:image/.test(headTags('el', null)));
+  const json = headTags('en', site).match(/ld\+json">(.*?)<\/script>/)[1];
+  assert.equal(JSON.parse(json).url, site);
+  assert.equal(sitemap(site).match(/<loc>/g).length, 2);
 });

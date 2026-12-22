@@ -1,7 +1,10 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { Locale } from './hooks/useLocale.js';
+import { seo } from './data/seo.js';
 
 function initialLanguage() {
+  // The /en/ page is always English; elsewhere the visitor's last choice applies.
+  if (document.documentElement.lang === 'en') return 'en';
   try {
     return localStorage.getItem('dgn-language') === 'en' ? 'en' : 'el';
   } catch {
@@ -23,10 +26,7 @@ export function LocaleProvider({ children }) {
 
   useLayoutEffect(() => {
     document.documentElement.lang = language;
-    document.title = value.t(
-      'DGN Constructions — Οικοδομικά & Ηλεκτρομηχανολογικά Έργα',
-      'DGN Constructions — Building & Electromechanical Engineering',
-    );
+    document.title = seo[language].title;
     try {
       localStorage.setItem('dgn-language', language);
     } catch {

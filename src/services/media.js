@@ -7,5 +7,6 @@ export const isStandalone = Boolean(embedded);
 export function media(file) {
   if (embedded?.[file]) return embedded[file];
   if (/^(https:\/\/|\/)/i.test(file)) return file;
-  return import.meta.env.BASE_URL + file;
+  // Prerendered pages in a subfolder set data-root to reach the shared files.
+  return import.meta.env.BASE_URL + (document.documentElement.dataset.root ?? '') + file;
 }
