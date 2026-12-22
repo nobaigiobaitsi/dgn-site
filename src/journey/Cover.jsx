@@ -1,0 +1,140 @@
+import { useRef } from 'react';
+import { Icon } from '../components/Icons.jsx';
+import { useLocale } from '../hooks/useLocale.js';
+import { media } from '../services/media.js';
+import { useComparison } from './useComparison.js';
+
+export function Cover({ split, clean, onClean, onPlay, onExplore }) {
+  const { t } = useLocale();
+  const cover = useRef(null);
+  const compare = useComparison(cover, split);
+  const value = Math.round(compare.percent);
+  const cleanLabel = clean
+    ? t('Εμφάνιση κειμένου', 'Show text')
+    : t('Προβολή χωρίς κείμενο', 'View without text');
+
+  return (
+    <section
+      ref={cover}
+      className={compare.classes}
+      id="cover"
+      aria-label="DGN Constructions"
+      data-edge={compare.edge}
+      style={{ '--split': compare.percent + '%' }}
+    >
+      <div id="scene">
+        <img
+          className="scene-img"
+          src={media('images/residence.jpg')}
+          width="1672"
+          height="941"
+          fetchPriority="high"
+          alt={t(
+            'Εικαστική απεικόνιση κατοικίας δίπλα σε πισίνα στο σούρουπο',
+            'Illustrative rendering of a poolside residence at dusk',
+          )}
+        />
+        <img
+          className="scene-img blueprint"
+          src={media('images/draft.jpg')}
+          width="1672"
+          height="941"
+          alt=""
+          fetchPriority="high"
+        />
+      </div>
+      <div className="shade" />
+      <div className="hero-content" inert={clean}>
+        <div className="eyebrow hero-label">
+          <i />
+          <span>{t('Κατασκευαστική εταιρεία από το 1987', 'Construction & engineering since 1987')}</span>
+        </div>
+        <h1>
+          <span>{t('Από τη γραμμή', 'From line')}</span>
+          <br />
+          <span>{t('στο φως', 'to light')}</span>
+          <em>.</em>
+        </h1>
+        <p>
+          {t(
+            'Οικοδομικά & ηλεκτρομηχανολογικά έργα',
+            'Building construction & electromechanical installations',
+          )}
+        </p>
+        <div className="cover-actions">
+          <button
+            type="button"
+            className="cta start-film"
+            onClick={onPlay}
+            aria-label={t(
+              'Δείτε τη διαδρομή από το σχέδιο στα έργα',
+              'Watch the journey from drawing to projects',
+            )}
+          >
+            <svg viewBox="0 0 24 24" className="start-symbol" aria-hidden="true">
+              <path fill="currentColor" d="M6 3.5v17L20 12z" />
+            </svg>
+            <span>{t('Δείτε τη διαδικασία', 'Watch the process')}</span>
+          </button>
+          <a className="browse" href="#projects">
+            <Icon name="grid" />
+            <span>{t('Τα έργα μας', 'Our projects')}</span>
+          </a>
+        </div>
+      </div>
+      <div className="slider-rail">
+        <div
+          id="compare"
+          tabIndex={0}
+          role="slider"
+          aria-orientation="horizontal"
+          aria-label={t(
+            'Σύρετε για σύγκριση σχεδίου και κατασκευής',
+            'Drag to compare the drawing with the building',
+          )}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={value}
+          aria-valuetext={t(
+            value + '% κατασκευή, ' + (100 - value) + '% σχέδιο',
+            value + '% built, ' + (100 - value) + '% drawing',
+          )}
+          style={{ '--bias': compare.bias + 'px' }}
+          {...compare.events}
+        >
+          <span className="grab">
+            <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="m10 3-6 6 6 6m12-12 6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div className="hero-floor">
+        <button type="button" className="scroll-link" onClick={onExplore} inert={clean}>
+          <span className="mouse" />
+          <span>{t('Ακολουθήστε το φως', 'Follow the light')}</span>
+        </button>
+        <div className="legend">
+          <button type="button" data-side="100" onClick={() => compare.choose(100)}>
+            <Icon name="cube" />
+            <span>{t('Κατασκευή', 'Built')}</span>
+          </button>
+          <button type="button" data-side="0" onClick={() => compare.choose(0)}>
+            <Icon name="plan" />
+            <span>{t('Σχέδιο', 'Drawing')}</span>
+          </button>
+        </div>
+        <button
+          className="clean-view"
+          type="button"
+          aria-label={cleanLabel}
+          title={cleanLabel}
+          aria-pressed={clean}
+          onClick={() => onClean(!clean)}
+        >
+          <Icon name={clean ? 'x' : 'frame'} />
+        </button>
+      </div>
+    </section>
+  );
+}

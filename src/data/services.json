@@ -1,0 +1,46 @@
+[
+  {
+    "title": {
+      "el": "Μελέτη",
+      "en": "Engineering design"
+    },
+    "body": {
+      "el": "Σχεδιάζουμε τις ηλεκτρομηχανολογικές εγκαταστάσεις με βάση τις ανάγκες κάθε χώρου, από μια ιδιωτική κατοικία μέχρι μια ξενοδοχειακή μονάδα με πισίνες και κοινόχρηστους χώρους.",
+      "en": "We plan the electromechanical installations around how each space is used, from a private home to a hotel with shared facilities and swimming pools."
+    },
+    "exampleId": "kythea"
+  },
+  {
+    "title": {
+      "el": "Κατασκευή",
+      "en": "Construction"
+    },
+    "body": {
+      "el": "Κατασκευάζουμε και διαμορφώνουμε χώρους και εγκαθιστούμε τα ηλεκτρομηχανολογικά τους συστήματα. Στα Village Cinemas οι εργασίες μας κάλυψαν τις αίθουσες, τους θαλάμους προβολής και τα φουαγιέ.",
+      "en": "We build and fit out spaces and install their mechanical and electrical systems. At Village Cinemas, our work covered the auditoriums, projection booths and foyers."
+    },
+    "exampleId": "village"
+  },
+  {
+    "title": {
+      "el": "Επίβλεψη",
+      "en": "Site supervision"
+    },
+    "body": {
+      "el": "Παρακολουθούμε την κατασκευή στο εργοτάξιο και ελέγχουμε την εφαρμογή της μελέτης. Στην Κηφισιά επιβλέψαμε τις ηλεκτρομηχανολογικές εργασίες στο κτίριο του Star Channel.",
+      "en": "We monitor installation on site and check the work against the engineering plans. In Kifisia we supervised the electromechanical works at the Star Channel building."
+    },
+    "exampleId": "star"
+  },
+  {
+    "title": {
+      "el": "Τεχνική συμβουλευτική",
+      "en": "Technical consulting"
+    },
+    "body": {
+      "el": "Υποστηρίζουμε τους υπεύθυνους χώρων θεάματος σε τεχνικά ζητήματα και στη διαδικασία έκδοσης άδειας λειτουργίας. Αυτός ήταν ο ρόλος μας στα θέατρα Παλλάς, Λαμπέτη και Χορν.",
+      "en": "We advise venue operators on technical requirements and assist with operating licences. This was our role at the Pallas, Lampeti and Horn theatres in Athens."
+    },
+    "exampleId": "pallas"
+  }
+]

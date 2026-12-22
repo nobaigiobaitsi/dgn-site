@@ -1,0 +1,579 @@
+{
+  "categories": {
+    "all": {
+      "el": "Όλα",
+      "en": "All"
+    },
+    "living": {
+      "el": "Κατοικίες & ξενοδοχεία",
+      "en": "Homes & hotels"
+    },
+    "culture": {
+      "el": "Πολιτισμός",
+      "en": "Culture"
+    },
+    "media": {
+      "el": "Μέσα ενημέρωσης",
+      "en": "Media"
+    },
+    "leisure": {
+      "el": "Αθλητισμός & αναψυχή",
+      "en": "Sport & leisure"
+    },
+    "business": {
+      "el": "Κτίρια & υποδομές",
+      "en": "Buildings & infrastructure"
+    }
+  },
+  "projects": [
+    {
+      "id": "kythea",
+      "tag": "living",
+      "title": {
+        "el": "Kythea Resort",
+        "en": "Kythea Resort"
+      },
+      "type": {
+        "el": "Ξενοδοχείο",
+        "en": "Hotel"
+      },
+      "place": {
+        "el": "Κύθηρα",
+        "en": "Kythera"
+      },
+      "location": {
+        "el": "Αγία Πελαγία, Κύθηρα",
+        "en": "Agia Pelagia, Kythera"
+      },
+      "about": {
+        "el": "Στην Αγία Πελαγία των Κυθήρων, οι χώροι του ξενοδοχείου αναπτύσσονται σε διαδοχικά επίπεδα πάνω από τη θάλασσα. Η DGN ανέλαβε τη μελέτη των ηλεκτρομηχανολογικών εγκαταστάσεων και την επίβλεψη της κατασκευής τους.",
+        "en": "In Agia Pelagia on the island of Kythera, the hotel steps down the hillside towards the sea. DGN designed its mechanical and electrical installations and supervised the installation work."
+      },
+      "role": {
+        "el": "Μελέτη και επίβλεψη ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Design and supervision of mechanical and electrical installations"
+      },
+      "photos": [
+        {
+          "src": "images/kythea-exterior.jpg",
+          "alt": {
+            "el": "Το Kythea Resort φωτισμένο στο σούρουπο",
+            "en": "The illuminated exterior of Kythea Resort at dusk"
+          }
+        },
+        {
+          "src": "images/kythea-pool.jpg",
+          "alt": {
+            "el": "Η θέα από το επίπεδο της πισίνας",
+            "en": "View from the pool terrace"
+          }
+        },
+        {
+          "src": "images/kythea-lounge.jpg",
+          "alt": {
+            "el": "Το καθιστικό του ξενοδοχείου",
+            "en": "Hotel lounge"
+          }
+        },
+        {
+          "src": "images/kythea-night.jpg",
+          "alt": {
+            "el": "Η βεράντα της πισίνας το βράδυ",
+            "en": "Pool terrace at night"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pallas",
+      "tag": "culture",
+      "title": {
+        "el": "Θέατρο Παλλάς",
+        "en": "Pallas Theatre"
+      },
+      "type": {
+        "el": "Θέατρο",
+        "en": "Theatre"
+      },
+      "place": {
+        "el": "Αθήνα",
+        "en": "Athens"
+      },
+      "location": {
+        "el": "Βουκουρεστίου 5, Αθήνα",
+        "en": "5 Voukourestiou Street, Athens"
+      },
+      "about": {
+        "el": "Στο θέατρο Παλλάς, στο κέντρο της Αθήνας, η DGN υποστήριξε τεχνικά τους υπεύθυνους του χώρου και ανέλαβε τη διαδικασία έκδοσης της άδειας λειτουργίας του θεάτρου.",
+        "en": "For the Pallas Theatre in central Athens, DGN advised the venue operators on technical matters and handled the theatre’s operating licence process."
+      },
+      "role": {
+        "el": "Τεχνική συμβουλευτική και έκδοση άδειας λειτουργίας",
+        "en": "Technical consulting and operating licence support"
+      },
+      "photos": [
+        {
+          "src": "images/pallas-theatre.jpg",
+          "alt": {
+            "el": "Η πλατεία και οι εξώστες του Παλλάς",
+            "en": "The stalls and balconies of the Pallas Theatre"
+          }
+        },
+        {
+          "src": "images/pallas-foyer.jpg",
+          "alt": {
+            "el": "Το φουαγιέ του Παλλάς",
+            "en": "Pallas Theatre foyer"
+          }
+        },
+        {
+          "src": "images/pallas-seats.jpg",
+          "alt": {
+            "el": "Τα καθίσματα και ο φωτισμός της πλατείας",
+            "en": "Seating and auditorium lighting"
+          }
+        },
+        {
+          "src": "images/pallas-entry.jpg",
+          "alt": {
+            "el": "Η φωτεινή επιγραφή του θεάτρου",
+            "en": "The illuminated theatre sign"
+          }
+        }
+      ]
+    },
+    {
+      "id": "village",
+      "tag": "culture",
+      "title": {
+        "el": "Village Cinemas",
+        "en": "Village Cinemas"
+      },
+      "type": {
+        "el": "Κινηματογράφοι",
+        "en": "Cinemas"
+      },
+      "place": {
+        "el": "Ελλάδα",
+        "en": "Greece"
+      },
+      "about": {
+        "el": "Στα κτίρια των Village Cinemas, η DGN κατασκεύασε τις ηλεκτρομηχανολογικές εγκαταστάσεις τόσο στους χώρους των θεατών όσο και στους θαλάμους προβολής. Το έργο περιλάμβανε τις αίθουσες και τα φουαγιέ.",
+        "en": "At Village Cinemas, DGN installed the mechanical and electrical systems in the cinema buildings, covering the public foyers, screening rooms and projection booths."
+      },
+      "role": {
+        "el": "Κατασκευή ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Installation of mechanical and electrical systems"
+      },
+      "photos": [
+        {
+          "src": "images/village-hall.jpg",
+          "alt": {
+            "el": "Καθίσματα και φωτισμός κλιμάκων στα Village Cinemas",
+            "en": "Seating and aisle lighting at Village Cinemas"
+          }
+        },
+        {
+          "src": "images/village-seats.jpg",
+          "alt": {
+            "el": "Αίθουσα κινηματογράφου από την πλευρά της οθόνης",
+            "en": "A screening room viewed from the screen"
+          }
+        },
+        {
+          "src": "images/village-venue.jpg",
+          "alt": {
+            "el": "Εξοπλισμός μπροστά από την πλατεία του κινηματογράφου",
+            "en": "Equipment overlooking the auditorium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenhill",
+      "tag": "living",
+      "title": {
+        "el": "Greenhill Voula Estates",
+        "en": "Greenhill Voula Estates"
+      },
+      "type": {
+        "el": "Συγκρότημα κατοικιών",
+        "en": "Residential development"
+      },
+      "place": {
+        "el": "Βούλα",
+        "en": "Voula"
+      },
+      "location": {
+        "el": "Αμαλίας Φλέμινγκ και Αθηνών, Βούλα",
+        "en": "Amalias Fleming and Athinon, Voula"
+      },
+      "about": {
+        "el": "Η μελέτη αφορά συγκρότημα 7.000 τ.μ. με 20 διαμερίσματα, κοινόχρηστη θερμαινόμενη πισίνα, χώρους αναψυχής και επτά βίλες με ιδιωτικές πισίνες.",
+        "en": "The 7,000 m² development was planned for 20 apartments, shared leisure areas, a heated communal pool and seven villas with private pools."
+      },
+      "role": {
+        "el": "Μελέτη και επίβλεψη ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Design and supervision of mechanical and electrical installations"
+      },
+      "photos": []
+    },
+    {
+      "id": "lino",
+      "tag": "living",
+      "title": {
+        "el": "Κατοικίες στη Ληνώ",
+        "en": "Lino Residences"
+      },
+      "type": {
+        "el": "Κατοικίες",
+        "en": "Residences"
+      },
+      "place": {
+        "el": "Μύκονος",
+        "en": "Mykonos"
+      },
+      "location": {
+        "el": "Ληνώ, Μύκονος",
+        "en": "Lino, Mykonos"
+      },
+      "about": {
+        "el": "Στη Ληνώ της Μυκόνου, το αντικείμενο της DGN κάλυψε τη μελέτη και την επίβλεψη των εγκαταστάσεων για συγκρότημα κατοικιών με πισίνες.",
+        "en": "DGN designed and supervised the building services for a group of residences with swimming pools in Lino on the island of Mykonos."
+      },
+      "role": {
+        "el": "Μελέτη και επίβλεψη ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Design and supervision of mechanical and electrical installations"
+      },
+      "photos": []
+    },
+    {
+      "id": "star",
+      "tag": "media",
+      "title": {
+        "el": "Star Channel",
+        "en": "Star Channel"
+      },
+      "type": {
+        "el": "Τηλεοπτικός σταθμός",
+        "en": "Television station"
+      },
+      "place": {
+        "el": "Κηφισιά",
+        "en": "Kifisia"
+      },
+      "location": {
+        "el": "Βιλτανιώτη 36, Κάτω Κηφισιά",
+        "en": "36 Viltanioti Street, Kato Kifisia"
+      },
+      "about": {
+        "el": "Στο κτίριο του τηλεοπτικού σταθμού στην Κάτω Κηφισιά, η DGN επέβλεψε την κατασκευή των ηλεκτρομηχανολογικών εγκαταστάσεων.",
+        "en": "DGN oversaw the installation of the mechanical and electrical systems at the broadcaster’s premises in Kato Kifisia."
+      },
+      "role": {
+        "el": "Επίβλεψη κατασκευής ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Supervision of mechanical and electrical installation works"
+      },
+      "photos": []
+    },
+    {
+      "id": "ferrari",
+      "tag": "business",
+      "title": {
+        "el": "Έκθεση Ferrari",
+        "en": "Ferrari Showroom"
+      },
+      "type": {
+        "el": "Έκθεση & συνεργείο",
+        "en": "Showroom & workshop"
+      },
+      "place": {
+        "el": "Κηφισιά",
+        "en": "Kifisia"
+      },
+      "about": {
+        "el": "Στον ισόγειο χώρο των 1.100 τ.μ. του κτιρίου του Star Channel συνυπάρχουν η έκθεση αυτοκινήτων Ferrari και οι χώροι του συνεργείου.",
+        "en": "The ground floor of the Star Channel building includes a 1,100 m² area for a Ferrari showroom and service workshop."
+      },
+      "role": {
+        "el": "Επίβλεψη κατασκευής ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Supervision of mechanical and electrical installation works"
+      },
+      "photos": []
+    },
+    {
+      "id": "heliport",
+      "tag": "business",
+      "title": {
+        "el": "Ελικοδρόμιο",
+        "en": "Rooftop heliport"
+      },
+      "type": {
+        "el": "Υποδομές",
+        "en": "Infrastructure"
+      },
+      "place": {
+        "el": "Κηφισιά",
+        "en": "Kifisia"
+      },
+      "location": {
+        "el": "Βιλτανιώτη 36, Κηφισιά",
+        "en": "36 Viltanioti Street, Kifisia"
+      },
+      "about": {
+        "el": "Το ελικοδρόμιο βρίσκεται στο δώμα του κτιρίου της οδού Βιλτανιώτη. Η DGN ανέλαβε την επίβλεψη των ηλεκτρομηχανολογικών εργασιών για τον συγκεκριμένο χώρο.",
+        "en": "The heliport occupies the rooftop of the building on Viltanioti Street. DGN supervised the mechanical and electrical work for the facility."
+      },
+      "role": {
+        "el": "Επίβλεψη κατασκευής ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Supervision of mechanical and electrical installation works"
+      },
+      "photos": []
+    },
+    {
+      "id": "ster",
+      "tag": "culture",
+      "title": {
+        "el": "Ster Cinemas",
+        "en": "Ster Cinemas"
+      },
+      "type": {
+        "el": "Κινηματογράφοι",
+        "en": "Cinemas"
+      },
+      "place": {
+        "el": "Ελλάδα",
+        "en": "Greece"
+      },
+      "about": {
+        "el": "Τα έργα της DGN για τα Ster Cinemas περιλάμβαναν τις εγκαταστάσεις στα κτίρια, τα φουαγιέ, τις κινηματογραφικές αίθουσες και τους χώρους του εξοπλισμού προβολής.",
+        "en": "The Ster Cinemas work covered the building systems, from the entrance foyers and screening rooms to the projection booths."
+      },
+      "role": {
+        "el": "Κατασκευή ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Installation of mechanical and electrical systems"
+      },
+      "photos": []
+    },
+    {
+      "id": "horn",
+      "tag": "culture",
+      "title": {
+        "el": "Θέατρο Χορν",
+        "en": "Horn Theatre"
+      },
+      "type": {
+        "el": "Θέατρο",
+        "en": "Theatre"
+      },
+      "place": {
+        "el": "Αθήνα",
+        "en": "Athens"
+      },
+      "location": {
+        "el": "Αμερικής 10, Αθήνα",
+        "en": "10 Amerikis Street, Athens"
+      },
+      "about": {
+        "el": "Στο θέατρο της οδού Αμερικής η εταιρεία ανέλαβε τον ρόλο του τεχνικού συμβούλου και τη διαδικασία αδειοδότησης για τη λειτουργία του χώρου.",
+        "en": "At the theatre on Amerikis Street, DGN served as a technical consultant and managed the operating licence process."
+      },
+      "role": {
+        "el": "Τεχνική συμβουλευτική και έκδοση άδειας λειτουργίας",
+        "en": "Technical consulting and operating licence support"
+      },
+      "photos": []
+    },
+    {
+      "id": "lampeti",
+      "tag": "culture",
+      "title": {
+        "el": "Θέατρο Λαμπέτη",
+        "en": "Lampeti Theatre"
+      },
+      "type": {
+        "el": "Θέατρο",
+        "en": "Theatre"
+      },
+      "place": {
+        "el": "Αθήνα",
+        "en": "Athens"
+      },
+      "location": {
+        "el": "Λεωφόρος Αλεξάνδρας 106, Αθήνα",
+        "en": "106 Alexandras Avenue, Athens"
+      },
+      "about": {
+        "el": "Η τεχνική υποστήριξη και η διαδικασία αδειοδότησης αφορούσαν δύο χώρους στη λεωφόρο Αλεξάνδρας, το θέατρο Λαμπέτη και το θερινό Λαμπέτη.",
+        "en": "Technical consulting and licensing covered two venues on Alexandras Avenue, the Lampeti Theatre and its open-air summer stage."
+      },
+      "role": {
+        "el": "Τεχνική συμβουλευτική και έκδοση άδειας λειτουργίας",
+        "en": "Technical consulting and operating licence support"
+      },
+      "photos": []
+    },
+    {
+      "id": "allou",
+      "tag": "leisure",
+      "title": {
+        "el": "Allou! Fun Park",
+        "en": "Allou! Fun Park"
+      },
+      "type": {
+        "el": "Πάρκο ψυχαγωγίας",
+        "en": "Amusement park"
+      },
+      "place": {
+        "el": "Αττική",
+        "en": "Attica"
+      },
+      "about": {
+        "el": "Οι εργασίες αφορούσαν τις ηλεκτρομηχανολογικές εγκαταστάσεις του πάρκου καθώς και των παιχνιδιών του. Η DGN συμμετείχε τόσο στην κατασκευή όσο και στην επίβλεψη.",
+        "en": "The project encompassed electromechanical installations throughout the park and on its rides. DGN worked on both installation and supervision."
+      },
+      "role": {
+        "el": "Κατασκευή και επίβλεψη ηλεκτρομηχανολογικών εγκαταστάσεων",
+        "en": "Installation and supervision of mechanical and electrical systems"
+      },
+      "photos": []
+    },
+    {
+      "id": "gym",
+      "tag": "leisure",
+      "title": {
+        "el": "Γυμναστήριο Γλυφάδας",
+        "en": "Glyfada Gym"
+      },
+      "type": {
+        "el": "Άθληση",
+        "en": "Sports"
+      },
+      "place": {
+        "el": "Γλυφάδα",
+        "en": "Glyfada"
+      },
+      "location": {
+        "el": "Ανδρέα Παπανδρέου 10, Γλυφάδα",
+        "en": "10 Andrea Papandreou Street, Glyfada"
+      },
+      "about": {
+        "el": "Στη Γλυφάδα η εταιρεία ανέλαβε τις εργασίες κατασκευής και διαμόρφωσης επαγγελματικού χώρου για χρήση ως γυμναστήριο.",
+        "en": "DGN carried out construction and fit-out work to create a gym in a commercial space in Glyfada."
+      },
+      "role": {
+        "el": "Κατασκευή και διαμόρφωση χώρου",
+        "en": "Construction and interior fit-out"
+      },
+      "photos": []
+    },
+    {
+      "id": "yoga",
+      "tag": "leisure",
+      "title": {
+        "el": "Σχολή yoga",
+        "en": "Yoga Studio"
+      },
+      "type": {
+        "el": "Άθληση",
+        "en": "Sports"
+      },
+      "place": {
+        "el": "Ψυχικό",
+        "en": "Psychiko"
+      },
+      "location": {
+        "el": "Κανάρη 1, Ψυχικό",
+        "en": "1 Kanari Street, Psychiko"
+      },
+      "about": {
+        "el": "Η DGN ανέλαβε τις εργασίες κατασκευής και την εσωτερική διαμόρφωση της σχολής yoga στην οδό Κανάρη στο Ψυχικό.",
+        "en": "DGN built and fitted out the yoga studio on Kanari Street in Psychiko."
+      },
+      "role": {
+        "el": "Κατασκευή και διαμόρφωση χώρου",
+        "en": "Construction and interior fit-out"
+      },
+      "photos": []
+    },
+    {
+      "id": "kalamata",
+      "tag": "business",
+      "title": {
+        "el": "Δημαρχείο Καλαμάτας",
+        "en": "Kalamata City Hall"
+      },
+      "type": {
+        "el": "Δημοτικό κτίριο",
+        "en": "Municipal building"
+      },
+      "place": {
+        "el": "Καλαμάτα",
+        "en": "Kalamata"
+      },
+      "about": {
+        "el": "Το έργο στο Δημαρχείο Καλαμάτας συνδύασε τη μελέτη των κτιριακών εγκαταστάσεων με την κατασκευή τους για την υποστήριξη του ηλεκτρομηχανολογικού εξοπλισμού.",
+        "en": "The Kalamata City Hall project combined the design and construction of building installations for electromechanical equipment."
+      },
+      "role": {
+        "el": "Μελέτη και κατασκευή κτιριακών εγκαταστάσεων",
+        "en": "Design and construction of building installations"
+      },
+      "photos": []
+    },
+    {
+      "id": "alter",
+      "tag": "media",
+      "title": {
+        "el": "Alter",
+        "en": "Alter"
+      },
+      "type": {
+        "el": "Τηλεοπτικός σταθμός",
+        "en": "Television station"
+      },
+      "place": {
+        "el": "Περιστέρι",
+        "en": "Peristeri"
+      },
+      "about": {
+        "el": "Η συνεργασία με την Ελεύθερη Τηλεόραση Α.Ε. αφορούσε τις εγκαταστάσεις του τηλεοπτικού σταθμού Alter στο Περιστέρι.",
+        "en": "Work with Eleftheri Tileorasi S.A. concerned the building services at the Alter television station in Peristeri."
+      },
+      "role": {
+        "el": "Ηλεκτρομηχανολογικές εγκαταστάσεις",
+        "en": "Mechanical and electrical installations"
+      },
+      "photos": []
+    },
+    {
+      "id": "pepper",
+      "tag": "media",
+      "title": {
+        "el": "Pepper 96.6 & Μέντα 88",
+        "en": "Pepper 96.6 & Menta 88"
+      },
+      "type": {
+        "el": "Ραδιόφωνο",
+        "en": "Radio"
+      },
+      "place": {
+        "el": "Μαρούσι",
+        "en": "Marousi"
+      },
+      "location": {
+        "el": "Μεσογείων 174, Μαρούσι",
+        "en": "174 Mesogeion, Marousi"
+      },
+      "about": {
+        "el": "Το έργο αφορούσε τις κτιριακές εγκαταστάσεις στον χώρο γραφείων των ραδιοφωνικών σταθμών Pepper 96.6 και Μέντα 88.",
+        "en": "The project covered building installations at the offices of radio stations Pepper 96.6 and Menta 88."
+      },
+      "role": {
+        "el": "Μελέτη και κατασκευή κτιριακών εγκαταστάσεων",
+        "en": "Design and construction of building installations"
+      },
+      "photos": []
+    }
+  ]
+}
