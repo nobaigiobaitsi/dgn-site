@@ -24,6 +24,8 @@
   --grey: #5c6570;
   --gutter: clamp(24px, 5vw, 128px);
   --header: clamp(88px, 8.3vw, 136px);
+  /* Scale type from 1vw at 90rem to 0.9vw at 112.5rem without resizing the layout. */
+  --type-vw: clamp(0.9vw, 0.5vw + 0.45rem, 1vw);
   --ease: cubic-bezier(0.22, 0.74, 0.18, 1);
   --hair: 1px solid #14273836;
   font-family: Inter, Arial, sans-serif;
@@ -325,7 +327,7 @@ summary:focus-visible,
   background: var(--copper);
 }
 h1 {
-  font-size: clamp(4rem, min(6.6vw, 12.1vh), 10.75rem);
+  font-size: clamp(4rem, min(6.6 * var(--type-vw), 12.1vh), 9.75rem);
   letter-spacing: -0.052em;
   line-height: 1.025;
   font-weight: 490;
@@ -336,7 +338,7 @@ h1 em {
   font-style: normal;
 }
 .hero-content p {
-  font-size: clamp(1.05rem, 1.35vw, 1.7rem);
+  font-size: clamp(1.05rem, 1.35 * var(--type-vw), 1.55rem);
   font-weight: 395;
   letter-spacing: -0.02em;
   line-height: 1.45;
@@ -634,7 +636,7 @@ body.clean .clean-view {
   padding: clamp(80px, 8vw, 168px) var(--gutter);
 }
 h2 {
-  font-size: clamp(3rem, 5.25vw, 8rem);
+  font-size: clamp(3rem, 5.25 * var(--type-vw), 7.2rem);
   line-height: 1.08;
   letter-spacing: -0.051em;
   font-weight: 475;
@@ -736,7 +738,7 @@ h2 {
   justify-content: space-between;
 }
 .card-foot strong {
-  font-size: clamp(1.46rem, 1.94vw, 3rem);
+  font-size: clamp(1.46rem, 1.94 * var(--type-vw), 2.7rem);
   letter-spacing: -0.048em;
   font-weight: 535;
 }
@@ -822,7 +824,7 @@ h2 {
 .project-row strong {
   font-weight: 530;
   letter-spacing: -0.04em;
-  font-size: clamp(1.3rem, 1.7vw, 2.25rem);
+  font-size: clamp(1.3rem, 1.7 * var(--type-vw), 2.05rem);
 }
 .project-row span {
   color: #46525c;
@@ -880,7 +882,7 @@ h2 {
 .company-copy p,
 .service-list p,
 #credits p {
-  font-size: clamp(1rem, 1.18vw, 1.38rem);
+  font-size: clamp(1rem, 1.18 * var(--type-vw), 1.25rem);
   line-height: 1.7;
   letter-spacing: -0.012em;
 }
@@ -888,7 +890,7 @@ h2 {
   color: #ccd2d8;
 }
 .company-copy .lead {
-  font-size: clamp(1.35rem, 1.9vw, 2.55rem);
+  font-size: clamp(1.35rem, 1.9 * var(--type-vw), 2.3rem);
   line-height: 1.39;
   color: #fff;
   letter-spacing: -0.035em;
@@ -913,7 +915,7 @@ h2 {
   align-items: center;
   list-style: none;
   padding: clamp(20px, 1.8vw, 40px) 0;
-  font-size: clamp(1.4rem, 2vw, 2.75rem);
+  font-size: clamp(1.4rem, 2 * var(--type-vw), 2.5rem);
   letter-spacing: -0.045em;
   font-weight: 480;
 }
@@ -1009,14 +1011,14 @@ footer h2 {
   max-width: 14em;
   margin: 2.5rem 0 clamp(60px, 6.8vw, 120px);
   text-wrap: balance;
-  font-size: clamp(3.2rem, 6.5vw, 10rem);
+  font-size: clamp(3.2rem, 6.5 * var(--type-vw), 9rem);
 }
 .contact-data {
   display: grid;
   grid-template-columns: 1.45fr 1fr 0.8fr;
   gap: 3rem;
   padding-bottom: 7vw;
-  font-size: clamp(1.17rem, 1.65vw, 2.85rem);
+  font-size: clamp(1.17rem, 1.65 * var(--type-vw), 2.55rem);
   letter-spacing: -0.035em;
 }
 .contact-data h3 {
@@ -1191,13 +1193,13 @@ dialog[open] {
 }
 .project-text h2,
 #credits h2 {
-  font-size: clamp(2.4rem, 3.4vw, 5.5rem);
+  font-size: clamp(2.4rem, 3.4 * var(--type-vw), 5rem);
   margin: 1.1rem 0 1.65rem;
 }
 .project-text p {
   line-height: 1.65;
   letter-spacing: -0.01em;
-  font-size: clamp(1rem, 1.18vw, 1.45rem);
+  font-size: clamp(1rem, 1.18 * var(--type-vw), 1.3rem);
   color: #394957;
 }
 .project-text dl {
@@ -1220,7 +1222,7 @@ dialog[open] {
 .project-text dd {
   margin: 0;
   line-height: 1.5;
-  font-size: clamp(1rem, 1.15vw, 1.35rem);
+  font-size: clamp(1rem, 1.15 * var(--type-vw), 1.22rem);
   font-weight: 505;
   letter-spacing: -0.015em;
 }

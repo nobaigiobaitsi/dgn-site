@@ -119,14 +119,14 @@
   width: 35px;
 }
 .film-copy h2 {
-  font-size: clamp(2.6rem, min(4.65vw, 8.35svh), 7.8rem);
+  font-size: clamp(2.6rem, min(4.65 * var(--type-vw), 8.35svh), 7rem);
   letter-spacing: -0.048em;
   font-weight: 490;
   line-height: 1.08;
   margin-left: -0.043em;
 }
 .film-copy p {
-  font-size: clamp(1rem, 1.12vw, 1.32rem);
+  font-size: clamp(1rem, 1.12 * var(--type-vw), 1.2rem);
   color: #e6ecf1;
   letter-spacing: -0.012em;
   font-weight: 410;
