@@ -39,7 +39,8 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
+  /* Section links jump past the scroll-driven construction sequence. */
+  scroll-behavior: auto;
   scroll-padding-top: 72px;
 }
 body,
