@@ -723,6 +723,8 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.card-image img {
   transition:
     transform 1.1s var(--ease),
     filter 0.65s;
@@ -855,11 +857,7 @@ h2 {
   overflow: hidden;
 }
 .portrait img {
-  filter: grayscale(1);
   object-position: 49% 45%;
-}
-.portrait:hover img {
-  filter: grayscale(0);
 }
 .portrait figcaption {
   display: flex;
