@@ -82,7 +82,20 @@ test('each chapter can be reached by scrolling or selecting its marker', () => {
   });
   assert.equal(chapterAt(1), chapters.length - 1);
   for (let i = 1; i < waypoints.length; i++) assert(waypoints[i][0] > waypoints[i - 1][0]);
-  assert.deepEqual(waypoints.at(-1), [1, 1155, 723]);
+  assert.deepEqual(waypoints.at(-1), [1, 1057, 810]);
+});
+
+test('the light stays on the Olive Court sheet and meets each system at its entry point', () => {
+  const entries = [[730, 314], [1130, 439], [1057, 737], [1057, 737], [1177, 196], [1171, 740]];
+  chapters.forEach(({ start }, i) => {
+    const point = waypoints.find(([time]) => time >= start);
+    assert.deepEqual(point.slice(1), entries[i]);
+  });
+  for (const [, x, y] of waypoints) {
+    assert(x >= 0 && x <= 1672 && y >= 0 && y <= 941);
+  }
+  const drawing = readFileSync(new URL('../public/images/draft.svg', import.meta.url), 'utf8');
+  assert.match(drawing, /viewBox="0 0 1672 941"/);
 });
 
 test('search metadata uses one absolute address per language', () => {

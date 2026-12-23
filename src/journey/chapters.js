@@ -8,8 +8,8 @@ export const chapters = [
     group: drawingLabel,
     heading: ['Η χάραξη', 'The outline'],
     body: [
-      'Η γραμμή χαράζει την προεξοχή του ορόφου που σκιάζει τη βεράντα.',
-      'The outline traces the upper floor as it projects over the terrace.',
+      'Η γραμμή ακολουθεί την ακμή της στέγης και στρίβει στη γωνία του εξώστη.',
+      'The line follows the roof edge and turns the corner of the balcony.',
     ],
   },
   {
@@ -19,8 +19,8 @@ export const chapters = [
     group: drawingLabel,
     heading: ['Η όψη', 'The facade'],
     body: [
-      'Σκυρόδεμα, γυαλί και ξύλο δίνουν βάθος στην όψη. Οι κατακόρυφες περσίδες φιλτράρουν το φως.',
-      'Concrete, glass and timber give the facade depth. Vertical fins filter the light.',
+      'Η πέτρα πλαισιώνει τη γυάλινη γωνία. Οι ξύλινες περσίδες φιλτράρουν το φως και στους δύο ορόφους.',
+      'Stone frames the glazed corner. Vertical timber fins filter the light on both floors.',
     ],
   },
   {
@@ -63,8 +63,8 @@ export const chapters = [
     group: drawingLabel,
     heading: ['Στο φως', 'Into the light'],
     body: [
-      'Το φως διαγράφει την πρόσοψη, περνά στη βεράντα και καθρεφτίζεται στο νερό.',
-      'Light traces the facade, washes over the terrace and reflects in the pool.',
+      'Το φως κατεβαίνει στην άκρη του πέτρινου τοίχου, δίπλα στην ελιά, και καθρεφτίζεται στο νερό.',
+      'Light runs down the edge of the stone wall beside the olive tree and reflects in the pool.',
     ],
   },
 ];

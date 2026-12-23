@@ -12,24 +12,30 @@ export function createArtwork(drawing) {
     guides = $('#guides'),
     illuminations = $('.bp-glints');
   const axes = $$('path', guides);
-  const masks = ['rise', 'frame', 'fins', 'coast'].map((id) => $('#bp-' + id + ' path'));
+  const rise = $('#bp-rise rect');
+  const frame = $('#bp-frame rect');
+  const fins = $('#bp-fins rect');
+  const garden = $('#bp-garden rect');
   const outlines = [
-    'M0 844L337 730L442 728L1672 824M440 720L1672 808',
-    'M440 830V680M704 727V599L1458 444M751 587V718M806 577V718M853 569V719M907 558V724M996 539V724M1154 509V729M1241 492V732M1437 473V738',
-    'M1563 474L1119 454L558 604L558 474L1119 111L1562 175V460M1119 454V111L1340 -34',
-    'M557 582L1105 403L1103 175L560 491M602 567V491L1104 235M698 536V444M774 509V406M808 500V390M853 486V367M885 475V344M1023 426V277',
-    'M1018 65H1563M1026 39V101M1356 39V101M1555 39V102M352 887H1440M352 851V928M518 873V895M905 873V895M1245 873V895M1432 873V928M212 700H1596',
+    'M226 791L899 763L1282 811L1446 797L1120 763L1510 741L1672 745M226 791L525 941',
+    'M0 763L499 720L620 743L901 738L1004 737H1057L1171 740L1449 728M1057 737V513L1170 500L1449 533V728M1171 740V500M1406 730V528',
+    'M730 314V282L1004 97L1571 279V304L1004 135L730 314M1004 97V135M1004 257V737M1057 264V737',
+    'M1063 453V263L1168 217L1449 293V484M1168 217V444M1369 273V473M948 477L1130 439L1577 502V526L1129 473L948 509ZM39 396L554 443V500L28 465',
+    'M715 238L1004 46L1591 232M1004 17V97M1571 208V278M1626 266V757M307 882H1471M329 854V917M899 741V927M1282 788V926M1446 795V914',
   ].map((d) => make($('.bp-construction'), 'path', { d, pathLength: 1, 'stroke-dasharray': 1 }));
   const bulbs = [
-    [656, 597, 23],
-    [727, 585, 22],
-    [790, 565, 22],
-    [882, 540, 24],
-    [985, 516, 25],
-    [1099, 493, 29],
-    [1215, 614, 41],
-    [1415, 756, 24],
-    [1586, 754, 51],
+    [1142, 665, 27],
+    [1368, 663, 28],
+    [1259, 530, 17],
+    [1200, 399, 28],
+    [1177, 196, 24],
+    [1004, 145, 35],
+    [530, 503, 28],
+    [1057, 264, 31],
+    [647, 725, 35],
+    [798, 733, 35],
+    [1057, 737, 38],
+    [1057, 819, 29],
   ].map(([cx, cy, r]) => make(illuminations, 'circle', { cx, cy, r, fill: 'url(#bp-flare)' }));
   function renderSheet(p) {
     opacity(paper, 1 - 0.56 * ease(0.045, 0.109, p) + 0.56 * ease(0.112, 0.195, p));
@@ -37,20 +43,18 @@ export function createArtwork(drawing) {
       path.style.strokeDashoffset = 1 - ease(0.067 + i * 0.016, 0.15 + i * 0.015, p);
       opacity(path, 0.8 * (1 - ease(0.21, 0.32, p)));
     });
-    const floor = ease(0.223, 0.312, p) * 980;
-    const frameX = 558 + ease(0.286, 0.39, p) * 1120;
-    const timber = 555 + ease(0.342, 0.405, p) * 560;
-    const coast = -12 + ease(0.787, 0.912, p) * 1700;
-    masks[0].setAttribute('d', 'M0 960H1672V' + (1250 - floor) + 'L0 ' + (948 - floor) + 'Z');
-    masks[1].setAttribute('d', 'M558 0H' + frameX + 'V630H558Z');
-    masks[2].setAttribute('d', 'M554 0H' + timber + 'V600H554Z');
-    masks[3].setAttribute('d', 'M0 0H' + coast + 'V941H0Z');
+    // Raise the ground floor first, then the limestone and the two slabs.
+    // The upper curtain wall and sun fins are revealed from the glass corner.
+    rise.setAttribute('y', 941 - 500 * ease(0.223, 0.294, p));
+    frame.setAttribute('y', 740 - 654 * ease(0.267, 0.355, p));
+    fins.setAttribute('width', 500 * ease(0.324, 0.39, p));
+    garden.setAttribute('width', 1672 * ease(0.798, 0.914, p));
     opacity(surfaces, 0.93 - 0.86 * ease(0.39, 0.443, p) + 0.93 * ease(0.779, 0.862, p));
     opacity(finished, ease(0.859, 0.929, p));
     opacity(night, 0.84 * ease(0.79, 0.843, p) * (1 - ease(0.844, 0.949, p)));
     bulbs.forEach((lamp, i) => {
-      const t = 0.847 + i * 0.009;
-      opacity(lamp, ease(t, t + 0.018, p) * (0.96 - 0.65 * ease(t + 0.019, t + 0.048, p)));
+      const t = 0.824 + i * 0.013;
+      opacity(lamp, ease(t, t + 0.018, p) * (0.92 - 0.84 * ease(t + 0.019, t + 0.048, p)));
     });
   }
 
@@ -58,47 +62,51 @@ export function createArtwork(drawing) {
     ducts = $('.bp-vents'),
     pool = $('.bp-water');
   [
-    [653, 597],
-    [777, 581],
-    [913, 558],
-    [1040, 536],
-    [1155, 518],
-    [1371, 483],
-    [607, 484],
-    [737, 420],
-    [896, 340],
-    [1069, 250],
-    [1215, 605],
-    [671, 716],
-    [1589, 757],
-  ].forEach(([x, y], i) => {
+    [1177, 196, true],
+    [1004, 145, true],
+    [1057, 264],
+    [1057, 513],
+    [1259, 530, true],
+    [1306, 533, true],
+    [1200, 399],
+    [1368, 664],
+    [1142, 665],
+    [647, 725],
+    [798, 733],
+    [1057, 737],
+    [530, 503],
+  ].forEach(([x, y, downlight], i) => {
     const g = make(lamps, 'g', { class: 'bp-spot bp-winks', style: '--lag:' + i * 0.088 + 's' });
     make(g, 'circle', { cx: x, cy: y, r: 47, fill: 'url(#bp-flare)' });
-    if (i < 10)
+    if (downlight)
       make(g, 'path', {
-        d: 'M' + (x - 3) + ' ' + y + 'l-40 115h86l-40 -115Z',
+        d: 'M' + (x - 3) + ' ' + y + 'l-28 85h62l-28 -85Z',
         fill: 'url(#bp-led)',
         opacity: 0.43,
       });
   });
   [
-    [775, 578],
-    [966, 534],
-    [1101, 506],
-    [1430, 496],
-    [708, 409],
-    [861, 328],
-    [1024, 236],
-  ].forEach(([x, y], i) => {
+    [1109, 507, -6.5],
+    [1234, 508, 6.7],
+    [1340, 520, 6.7],
+    [1119, 239, -24],
+    [1227, 233, 15],
+    [1362, 269, 15],
+  ].forEach(([x, y, angle], i) => {
     const g = make(ducts, 'g', {
       transform: 'translate(' + x + ' ' + y + ')',
       class: 'bp-winks',
       style: '--lag:' + i * 0.055 + 's',
     });
-    make(g, 'path', { d: 'M-40 7L42 -7', stroke: '#c3f6ff', 'stroke-width': 5 });
+    make(g, 'path', {
+      d: 'M-38 0H38',
+      transform: 'rotate(' + angle + ')',
+      stroke: '#c3f6ff',
+      'stroke-width': 5,
+    });
     for (let n = -1; n <= 1; n++)
       make(g, 'path', {
-        d: 'M' + n * 26 + ' 13q-19 21 3 48t-6 44',
+        d: 'M' + n * 25 + ' ' + (13 + n * 25 * Math.tan(angle * Math.PI / 180)) + 'q-15 20 2 44t-5 38',
         fill: 'none',
         opacity: 0.86,
         stroke: '#99e6ff',
@@ -108,10 +116,10 @@ export function createArtwork(drawing) {
       });
   });
   [
-    [801, 797],
-    [1114, 835],
-    [464, 777],
-    [1388, 873],
+    [703, 844],
+    [889, 835],
+    [1294, 878],
+    [1568, 782],
   ].forEach(([x, y], i) => {
     const g = make(pool, 'g', { class: 'bp-winks', style: '--lag:' + i * 0.1 + 's' });
     [1, 2, 3].forEach((k) =>

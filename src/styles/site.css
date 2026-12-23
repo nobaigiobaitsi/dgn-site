@@ -275,7 +275,7 @@ summary:focus-visible,
 }
 .scene-img {
   object-fit: cover;
-  object-position: 60% 48%;
+  object-position: 60% top;
   max-width: none;
 }
 .blueprint {
@@ -295,8 +295,8 @@ summary:focus-visible,
     ),
     linear-gradient(
       90deg,
-      rgba(3, 10, 16, 0.55),
-      rgba(7, 12, 17, 0.39) 30%,
+      rgba(3, 10, 16, 0.66),
+      rgba(7, 12, 17, 0.5) 32%,
       rgba(10, 15, 20, 0.055) 62%,
       transparent 84%
     );
@@ -1489,7 +1489,7 @@ body:not(.clean) .hero.parked:not(.dragging) #compare::before {
     letter-spacing: 0.085em;
   }
   .scene-img {
-    object-position: 58% center;
+    object-position: 58% top;
   }
   .card-foot {
     align-items: flex-start;
@@ -1758,11 +1758,11 @@ body:not(.clean) .hero.parked:not(.dragging) #compare::before {
     width: auto;
   }
   .scene-img {
-    object-position: 67.5% center;
+    object-position: 67.5% top;
   }
   .shade {
     background:
-      linear-gradient(180deg, #06132194, transparent 23%, #040c1310 33%, #050d1880 62%, #020b14b8 99%),
+      linear-gradient(180deg, #06132194, transparent 23%, #040c1310 33%, #050d189c 62%, #020b14b8 99%),
       linear-gradient(90deg, #08101d44, transparent 75%);
   }
   .hero-label {

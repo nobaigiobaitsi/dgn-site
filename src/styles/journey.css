@@ -32,6 +32,18 @@
 .journey .blueprint {
   clip-path: inset(0 0 0 var(--takeover, var(--split)));
 }
+/* Keep the roof and the pool in a 2:1 crop on ultrawide displays. Both
+   layers still span the viewport, so the slider clips at the same x. */
+@media (min-aspect-ratio: 2/1) {
+  .journey #scene {
+    mask-image: linear-gradient(90deg, transparent calc(100% - 200svh), black calc(100% - 170svh));
+  }
+  .journey .scene-img {
+    height: calc(200% * 941 / 1672);
+    object-fit: contain;
+    object-position: right top;
+  }
+}
 .cover-actions {
   display: flex;
   align-items: center;

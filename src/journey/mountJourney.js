@@ -1,6 +1,7 @@
 import { chapters, chapterAt } from './chapters.js';
 import { clamp, part, mix, ease, opacity, put, make, makeTrack, glint } from './svg.js';
 import { createArtwork } from './artwork.js';
+import { waypoints } from './paths.js';
 import { createScore } from './sound.js';
 
 // React owns the controls and content. This controller updates the precise
@@ -61,14 +62,14 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
   // drawing pulls back until the principal lines fit above the stage selector.
   function framing(p) {
     const portrait = width / height < 1.17 || (width <= 680 && height > 545);
-    const s0 = Math.max(width / 1672, height / 941);
-    const x0 = (width - 1672 * s0) * (width <= 680 ? 0.675 : width <= 1020 ? 0.58 : 0.6);
-    const y0 = (height - 941 * s0) * (width <= 1020 ? 0.5 : 0.48);
+    const s0 = Math.max(Math.min(width, 2 * height) / 1672, height / 941);
+    const anchor = width >= 2 * height ? 1 : width <= 680 ? 0.675 : width <= 1020 ? 0.58 : 0.6;
+    const x0 = (width - 1672 * s0) * anchor;
     const water = ease(0.366, 0.455, p) * (1 - ease(0.516, 0.594, p));
     let s, x, y;
     if (portrait) {
-      s = Math.min(width / (985 + 230 * water), (height * (0.595 - 0.052 * water)) / 941);
-      const focus = 995 + 116 * ease(0.124, 0.158, p) * (1 - ease(0.182, 0.211, p)) - 58 * water;
+      s = Math.min(width / (1040 + 145 * water), (height * (0.595 - 0.052 * water)) / 941);
+      const focus = 1100 - 57 * water;
       x = clamp(width * 0.5 - focus * s, Math.min(0, width - 1672 * s), Math.max(0, width - 1672 * s));
       const compact = height < 750 && width <= 895;
       y = height * ((compact ? 0.318 : 0.35) - 0.032 * water) - s * 460;
@@ -76,10 +77,11 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
       s = Math.min(width / 1612, height / 928);
       x = width - 1672 * s;
       if (x < 0) x *= 0.58;
-      y = (height - 941 * s) * 0.49 + height * (0.034 - 0.117 * water);
+      const reflection = ease(0.9, 0.99, p);
+      y = (height - 941 * s) * 0.49 + height * (0.034 - 0.117 * water - 0.062 * reflection);
     }
     const u = ease(0.058, 0.148, p);
-    return { s: mix(s0, s, u), x: mix(x0, x, u), y: mix(y0, y, u) };
+    return { s: mix(s0, s, u), x: mix(x0, x, u), y: mix(0, y, u) };
   }
   function positionSheet(p) {
     const f = framing(p);
@@ -113,9 +115,11 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     // In a multi-row desktop catalog only the introductory row needs a light branch.
     if (items[1]?.y === items[0]?.y) items.splice(3);
     const stacked = items.length > 1 && items[1].y > items[0].y + 10;
+    // Continue from the very last point in the water, at the same camera scale.
+    const [, endX, endY] = waypoints.at(-1);
     const f = framing(1),
-      x = f.x + 1155 * f.s,
-      top = f.y + 723 * f.s;
+      x = f.x + endX * f.s,
+      top = f.y + endY * f.s;
     const mid = h.y + h.h * 0.55;
     const pts = [
       [0, x, top],

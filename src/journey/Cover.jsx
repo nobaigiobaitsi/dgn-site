@@ -30,13 +30,13 @@ export function Cover({ split, clean, onClean, onPlay, onExplore }) {
           height="941"
           fetchPriority="high"
           alt={t(
-            'Εικαστική απεικόνιση κατοικίας δίπλα σε πισίνα στο σούρουπο',
-            'Illustrative rendering of a poolside residence at dusk',
+            'Γωνιακή απεικόνιση κατοικίας με γυάλινη πρόσοψη, ελιά στο αίθριο και πισίνα στο σούρουπο',
+            'Illustration of the glazed corner of a home with a courtyard olive tree and a pool at dusk',
           )}
         />
         <img
           className="scene-img blueprint"
-          src={media('images/draft.jpg')}
+          src={media('images/draft.svg')}
           width="1672"
           height="941"
           alt=""

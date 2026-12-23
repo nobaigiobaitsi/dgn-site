@@ -58,8 +58,8 @@ function Credits({ onDismiss }) {
       <h2 id="credits-title">{t('Πηγές εικόνων', 'Image credits')}</h2>
       <p>
         {t(
-          'Η κατοικία και το σχέδιο στην εισαγωγή δημιουργήθηκαν με τεχνητή νοημοσύνη. Οι διαδρομές των εγκαταστάσεων είναι ενδεικτικές. Η κατοικία είναι εικαστική πρόταση και δεν ανήκει στο αρχείο έργων της DGN.',
-          'The residence and drawing in the introduction are AI-generated illustrations. The building services are shown schematically. This concept is an illustration, separate from the DGN project archive.',
+          'Η κατοικία στην εισαγωγή είναι εικαστική πρόταση που δημιουργήθηκε με τεχνητή νοημοσύνη και δεν ανήκει στο αρχείο έργων της DGN. Οι διαστάσεις στο σχέδιο και οι διαδρομές των εγκαταστάσεων είναι ενδεικτικές.',
+          'The residence in the introduction is an AI-generated concept, separate from the DGN project archive. All dimensions and building services routes are illustrative.',
         )}
       </p>
       <p>
