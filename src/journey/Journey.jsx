@@ -56,14 +56,17 @@ export function Journey({ portfolioRef, clean, onClean }) {
           id="construction"
           inert
           aria-hidden="true"
-          aria-label={t('Από το σχέδιο στα έργα', 'From the drawing to our projects')}
+          aria-label={t('Από τη μελέτη έως την παράδοση της κατοικίας', 'Building a home, from design to handover')}
         >
           <Elevation />
           <div className="film-light" />
           <div className="film-copy">
             <div className="eyebrow">
               <i />
-              <span>{t(...chapter.group)}</span>
+              <span>
+                {t('Κατασκευή κατοικίας', 'Building a home')} · {String(active + 1).padStart(2, '0')} /{' '}
+                {String(chapters.length).padStart(2, '0')}
+              </span>
             </div>
             <h2 id="chapter-heading" aria-live="polite" aria-atomic="true">
               {t(...chapter.heading)}

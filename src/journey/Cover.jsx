@@ -50,9 +50,9 @@ export function Cover({ split, clean, onClean, onPlay, onExplore }) {
           <span>{t('Κατασκευαστική εταιρεία από το 1987', 'Construction & engineering since 1987')}</span>
         </div>
         <h1>
-          <span>{t('Από τη γραμμή', 'From line')}</span>
+          <span>{t('Η αθέατη όψη', 'Behind every')}</span>
           <br />
-          <span>{t('στο φως', 'to light')}</span>
+          <span>{t('κάθε κτιρίου', 'façade')}</span>
           <em>.</em>
         </h1>
         <p>
@@ -67,14 +67,14 @@ export function Cover({ split, clean, onClean, onPlay, onExplore }) {
             className="cta start-film"
             onClick={onPlay}
             aria-label={t(
-              'Δείτε τη διαδρομή από το σχέδιο στα έργα',
-              'Watch the journey from drawing to projects',
+              'Δείτε πώς χτίζεται μια κατοικία, από τη μελέτη έως την παράδοση',
+              'See how it’s built, from design to handover',
             )}
           >
             <svg viewBox="0 0 24 24" className="start-symbol" aria-hidden="true">
               <path fill="currentColor" d="M6 3.5v17L20 12z" />
             </svg>
-            <span>{t('Δείτε τη διαδικασία', 'Watch the process')}</span>
+            <span>{t('Δείτε πώς χτίζεται', 'See how it’s built')}</span>
           </button>
           <a className="browse" href="#projects">
             <Icon name="grid" />
@@ -112,7 +112,7 @@ export function Cover({ split, clean, onClean, onPlay, onExplore }) {
       <div className="hero-floor">
         <button type="button" className="scroll-link" onClick={onExplore} inert={clean}>
           <span className="mouse" />
-          <span>{t('Ακολουθήστε το φως', 'Follow the light')}</span>
+          <span>{t('Ξεκινήστε από το σχέδιο', 'Start with the drawing')}</span>
         </button>
         <div className="legend">
           <button type="button" data-side="100" onClick={() => compare.choose(100)}>
