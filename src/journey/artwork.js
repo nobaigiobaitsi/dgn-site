@@ -1,21 +1,21 @@
+import { prepareConstruction } from './construction.js';
 import { circuits, waypoints } from './paths.js';
-import { ease, part, opacity, make, makeTrack, glint } from './svg.js';
+import { ease, part, opacity, make, makeTrack, glint, flare } from './svg.js';
 
 export function createArtwork(drawing) {
   const $ = (selector, root = drawing) => root.querySelector(selector);
   const $$ = (selector, root = drawing) => Array.from(root.querySelectorAll(selector));
   // The drawing, photographic masks and electrical runs share the same 1672 by 941 sheet.
   const paper = $('.bp-plan'),
-    surfaces = $('.bp-surfaces'),
+    structure = $('.bp-skeleton'),
+    materials = $('.bp-materials'),
+    basin = $('.bp-basin'),
     finished = $('.bp-finish');
   const night = $('.bp-evening'),
     guides = $('#guides'),
     illuminations = $('.bp-glints');
   const axes = $$('path', guides);
-  const rise = $('#bp-rise rect');
-  const frame = $('#bp-frame rect');
-  const fins = $('#bp-fins rect');
-  const garden = $('#bp-garden rect');
+  const build = prepareConstruction(drawing);
   const outlines = [
     'M226 791L899 763L1282 811L1446 797L1120 763L1510 741L1672 745M226 791L525 941',
     'M0 763L499 720L620 743L901 738L1004 737H1057L1171 740L1449 728M1057 737V513L1170 500L1449 533V728M1171 740V500M1406 730V528',
@@ -36,22 +36,24 @@ export function createArtwork(drawing) {
     [798, 733, 35],
     [1057, 737, 38],
     [1057, 819, 29],
-  ].map(([cx, cy, r]) => make(illuminations, 'circle', { cx, cy, r, fill: 'url(#bp-flare)' }));
+  ].map(([cx, cy, r]) => flare(illuminations, cx, cy, r));
+  let previous = -1;
   function renderSheet(p) {
-    opacity(paper, 1 - 0.56 * ease(0.045, 0.109, p) + 0.56 * ease(0.112, 0.195, p));
-    outlines.forEach((path, i) => {
-      path.style.strokeDashoffset = 1 - ease(0.067 + i * 0.016, 0.15 + i * 0.015, p);
-      opacity(path, 0.8 * (1 - ease(0.21, 0.32, p)));
-    });
-    // Raise the ground floor first, then the limestone and the two slabs.
-    // The upper curtain wall and sun fins are revealed from the glass corner.
-    rise.setAttribute('y', 941 - 500 * ease(0.223, 0.294, p));
-    frame.setAttribute('y', 740 - 654 * ease(0.267, 0.355, p));
-    fins.setAttribute('width', 500 * ease(0.324, 0.39, p));
-    garden.setAttribute('width', 1672 * ease(0.798, 0.914, p));
-    opacity(surfaces, 0.93 - 0.86 * ease(0.39, 0.443, p) + 0.93 * ease(0.779, 0.862, p));
-    opacity(finished, ease(0.859, 0.929, p));
-    opacity(night, 0.84 * ease(0.79, 0.843, p) * (1 - ease(0.844, 0.949, p)));
+    if (p <= 0.258 || previous <= 0.258) {
+      const study = 1 - 0.56 * ease(0.045, 0.109, p) + 0.56 * ease(0.112, 0.195, p);
+      opacity(paper, study * (1 - ease(0.206, 0.25, p)));
+      outlines.forEach((path, i) => {
+        path.style.strokeDashoffset = 1 - ease(0.067 + i * 0.016, 0.15 + i * 0.015, p);
+        opacity(path, 0.8 * (1 - ease(0.211, 0.258, p)));
+      });
+    }
+    build(p);
+    opacity(structure, ease(0.208, 0.227, p) * (1 - ease(0.605, 0.734, p)));
+    opacity(materials, p > 0.382 && p < 0.921 ? 1 : 0);
+    opacity(basin, ease(0.382, 0.434, p) * (1 - ease(0.562, 0.586, p)));
+    opacity(finished, ease(0.793, 0.921, p));
+    opacity(night, 0.84 * ease(0.59, 0.74, p) * (1 - ease(0.805, 0.949, p)));
+    if (p < 0.824 && previous >= 0 && previous < 0.824) return;
     bulbs.forEach((lamp, i) => {
       const t = 0.824 + i * 0.013;
       opacity(lamp, ease(t, t + 0.018, p) * (0.92 - 0.84 * ease(t + 0.019, t + 0.048, p)));
@@ -77,13 +79,8 @@ export function createArtwork(drawing) {
     [530, 503],
   ].forEach(([x, y, downlight], i) => {
     const g = make(lamps, 'g', { class: 'bp-spot bp-winks', style: '--lag:' + i * 0.088 + 's' });
-    make(g, 'circle', { cx: x, cy: y, r: 47, fill: 'url(#bp-flare)' });
-    if (downlight)
-      make(g, 'path', {
-        d: 'M' + (x - 3) + ' ' + y + 'l-28 85h62l-28 -85Z',
-        fill: 'url(#bp-led)',
-        opacity: 0.43,
-      });
+    flare(g, x, y, 47);
+    if (downlight) make(g, 'use', { href: '#bp-led', x: x - 31, y, opacity: 0.43 });
   });
   [
     [1109, 507, -6.5],
@@ -141,7 +138,7 @@ export function createArtwork(drawing) {
       'stroke-linejoin': 'round',
       'stroke-linecap': 'round',
     });
-    const artwork = [lamps.parentElement, ducts, pool][index];
+    const artwork = [lamps, ducts, pool][index];
     const symbols = $$('.bp-winks', artwork);
     const lines = routes.map((d) => {
       const attrs = { d, stroke: color, pathLength: 1, 'stroke-dasharray': 1 };
@@ -170,24 +167,35 @@ export function createArtwork(drawing) {
       [0.39, 0.55],
     ][index];
     return (p) => {
+      // Pencil in cable and pipe routes during design. The pressure test,
+      // ventilation and lights run only when their systems have been fitted.
+      const sketch = index === 1 ? 0 : 0.58 * ease(0.111, 0.16, p) * (1 - ease(0.206, 0.23, p));
       const alpha = ease(a, a + 0.025, p) * (1 - ease(b - 0.035, b, p));
-      opacity(group, alpha);
-      opacity(artwork, alpha);
-      if (!alpha) return;
-      const u = part(a, b, p);
+      const outlets = index === 1 ? ease(0.565, 0.618, p) * (1 - ease(0.677, 0.698, p)) : alpha;
+      opacity(group, sketch || alpha);
+      opacity(artwork, outlets);
+      if (!sketch && !alpha && !outlets) return;
+      const u = sketch ? part(0.109, 0.203, p) : part(a, b, p);
       lines.forEach(({ halo, core, dot, dash }, j) => {
         const q = ease(0.03 * j, 0.35 + 0.025 * j, u);
         halo.style.strokeDashoffset = core.style.strokeDashoffset = 1 - q;
-        opacity(dot, ease(0.86, 1, q));
-        opacity(dash, ease(0.72, 1, q));
+        opacity(dot, sketch ? 0 : ease(0.86, 1, q));
+        opacity(dash, sketch ? 0 : ease(0.72, 1, q));
         dash.style.strokeDashoffset = -240 * u;
       });
       symbols.forEach((el, j) => opacity(el, ease(0.035 * j, 0.21 + 0.029 * j, u)));
     };
   });
-  const stroke = makeTrack($('#skyline'), waypoints),
-    tip = glint($('#skyline'), true);
+  const skyline = $('#skyline');
+  const stroke = makeTrack(skyline, waypoints),
+    tip = glint(skyline, true);
   function trace(p) {
+    if (p < 0.048) {
+      opacity(skyline, 0);
+      opacity(guides, 0);
+      return;
+    }
+    opacity(skyline, 1);
     const head = stroke.render(p, 520 - 390 * ease(0.949, 1, p));
     opacity(stroke.g, ease(0.06, 0.085, p));
     opacity(tip, ease(0.048, 0.074, p));
@@ -205,17 +213,17 @@ export function createArtwork(drawing) {
       renderSheet(p);
       networks.forEach((draw) => draw(p));
       trace(p);
+      previous = p;
     },
     exit(progress) {
       opacity(tip, progress > 0 ? 0 : 1);
       opacity(stroke.g, 1 - ease(0.025, 0.182, progress));
     },
     dispose() {
-      // Keep declarative SVG nodes (including the pool's photo mask) intact.
-      for (const group of $$('.bp-glints, .bp-construction, .bp-lights, .bp-vents, .bp-circuits, #skyline')) {
+      // React retains the structural drawing and its clip paths on remount.
+      for (const group of $$('.bp-glints, .bp-construction, .bp-lights, .bp-vents, .bp-water, .bp-circuits, #skyline')) {
         group.replaceChildren();
       }
-      $$('.bp-water > .bp-winks').forEach((node) => node.remove());
     },
   };
 }

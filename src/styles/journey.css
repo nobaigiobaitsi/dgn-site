@@ -4,8 +4,8 @@
   background: #0b1520;
 }
 .journey.active {
-  height: 575vh;
-  height: 575svh;
+  height: calc(100vh + 475vh * var(--travel, 1));
+  height: calc(100svh + 475svh * var(--travel, 1));
 }
 .journey-pin {
   position: sticky;
@@ -101,6 +101,11 @@
 #construction[aria-hidden='true'] {
   visibility: hidden;
   pointer-events: none;
+}
+/* Prepare the first drawing under the opaque cover before the first scroll.
+   The controls stay inert and the whole stage is hidden once it leaves. */
+#cover[aria-hidden='false'] + #construction[aria-hidden='true'] :is(#artboard, .film-light) {
+  visibility: visible;
 }
 .film-light {
   background:
@@ -282,8 +287,9 @@ body.filming:not(.menu-open) #header {
   position: absolute;
   z-index: -1;
   inset: -40% -20%;
-  background: radial-gradient(ellipse at center, #061421c9 5%, transparent 73%);
-  opacity: var(--water, 0);
+  background-image: var(--vignette, radial-gradient(ellipse at center, #061421ed 12%, transparent 75%));
+  background-size: 100% 100%;
+  opacity: max(var(--water, 0), 0.32);
 }
 body.filming:not(.menu-open) #header {
   background: linear-gradient(180deg, #0613218f, transparent);
@@ -292,19 +298,61 @@ body.filming:not(.menu-open) #header {
   position: absolute;
   top: 0;
   left: 0;
-  display: block;
+  transform-origin: 0 0;
+  contain: layout paint;
+  will-change: transform;
+}
+#elevation > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  overflow: hidden;
-  mask-image:
-    linear-gradient(
-      to bottom,
-      transparent,
-      #000 var(--fade-top, 0%),
-      #000 calc(100% - var(--fade-base, 0%)),
-      transparent
-    ),
-    linear-gradient(to right, transparent, #000 var(--fade-left, 0%), #000);
-  mask-composite: intersect;
+  display: block;
+}
+.bp-finish {
+  opacity: 0;
+}
+/* Cache the plan and the completed parts of the frame while the light moves. */
+.bp-background,
+.bp-plan {
+  transform: translateZ(0);
+}
+#construction[aria-hidden='false'] :is(.bp-skeleton, .bp-materials, .bp-finish) {
+  will-change: opacity;
+}
+#construction[aria-hidden='false'] .bp-overlay {
+  transform: translateZ(0);
+}
+#construction[aria-hidden='false'] :is(.film-light, .film-copy) {
+  will-change: opacity, transform;
+}
+.bp-edges > div {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+@media (max-width: 680px) and (max-resolution: 1.5dppx) {
+  .bp-skeleton > g > g path {
+    stroke-width: 1.75;
+    stroke-opacity: 0.82;
+  }
+}
+.bp-top {
+  inset: 0 0 auto;
+  height: 16%;
+  background: linear-gradient(#0d1d2d, transparent);
+}
+.bp-edges .bp-base {
+  inset: auto 0 0;
+  height: 21%;
+  transform-origin: 0 100%;
+  background: linear-gradient(transparent, #0d1d2d);
+}
+.bp-left {
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(90deg, #0d1d2d, transparent);
 }
 .film-light::after {
   content: '';

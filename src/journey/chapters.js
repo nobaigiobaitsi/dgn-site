@@ -11,7 +11,7 @@ export const chapters = [
   },
   {
     start: 0.225,
-    at: 0.328,
+    at: 0.37,
     name: ['Σκελετός', 'Structure'],
     heading: ['Ο σκελετός', 'The structure'],
     body: [

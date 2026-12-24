@@ -4,6 +4,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fetchCatalog, validateCatalog, projectIdFromHash, selectProjects } from '../src/services/catalog.js';
 import { chapterAt, chapters } from '../src/journey/chapters.js';
 import { waypoints } from '../src/journey/paths.js';
+import { layers, cutAt } from '../src/journey/construction.js';
+import { playDuration, storyAt, travelAt } from '../src/journey/timing.js';
 import { headTags, parseSiteUrl, sitemap } from '../scripts/head.mjs';
 
 const readJson = (file) => JSON.parse(readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'));
@@ -85,8 +87,63 @@ test('each chapter can be reached by scrolling or selecting its marker', () => {
   assert.deepEqual(waypoints.at(-1), [1, 1057, 810]);
 });
 
+test('only the frame gets extra scroll time, with a completed floor before the upper columns', () => {
+  const elapsed = (a, b) => (travelAt(b) - travelAt(a)) * playDuration;
+  for (const [i, chapter] of chapters.entries()) {
+    const end = chapters[i + 1]?.start ?? 1;
+    const original = (end - chapter.start) * 20500;
+    const duration = elapsed(chapter.start, end);
+    if (i === 1) assert(duration > original * 1.5 && duration < original * 1.6);
+    else assert(Math.abs(duration - original) < 0.001);
+  }
+  assert(elapsed(layers.balcony.end, layers.upperRear.start) >= 650);
+  for (let i = 0; i <= 1000; i++) {
+    const p = i / 1000;
+    if (i) assert(travelAt(p) > travelAt((i - 1) / 1000));
+    assert(Math.abs(storyAt(travelAt(p)) - p) < 1e-9);
+  }
+  assert.equal(storyAt(0), 0);
+  assert.equal(storyAt(1), 1);
+});
+
+test('the two wings stand open at the structure marker and the finishes accumulate afterwards', () => {
+  const [design, structure, pipes, cooling, lighting, handover] = chapters;
+  const { footings, base, ground, beams, balcony, upper, roof, terrace, masonry, glazing } = layers;
+  const sequence = [footings, base, ground, beams, balcony, upper, roof];
+  for (const [i, layer] of sequence.entries()) {
+    if (i) assert(layer.start > sequence[i - 1].start);
+    assert.equal(cutAt(layer, design.at), layer.from);
+    assert.equal(cutAt(layer, structure.at), layer.to);
+    assert.equal(cutAt(layer, pipes.at), layer.to);
+  }
+  for (const finish of [terrace, masonry, glazing]) {
+    assert.equal(cutAt(finish, pipes.at), finish.from);
+    assert.equal(cutAt(finish, lighting.at), finish.to);
+  }
+  assert.equal(cutAt(terrace, cooling.at), terrace.to);
+  assert.equal(cutAt(masonry, cooling.at), masonry.to);
+  assert.equal(cutAt(glazing, cooling.at), glazing.from);
+  for (const layer of Object.values(layers)) {
+    assert(layer.start < layer.end);
+    const midpoint = cutAt(layer, (layer.start + layer.end) / 2);
+    assert(Math.abs(midpoint - (layer.from + layer.to) / 2) < 0.001);
+    assert.equal(cutAt(layer, handover.at), layer.to);
+  }
+});
+
+test('the light rises with the leading edge of each storey', () => {
+  for (const [layer, start, end] of [[layers.ground, 0.256, 0.268], [layers.upper, 0.315, 0.329]]) {
+    const points = waypoints.filter(([p]) => p >= start && p <= end);
+    assert(points.length >= 2);
+    for (const [p, x, y] of points) {
+      assert.equal(x, points[0][1]);
+      assert(Math.abs(cutAt(layer, p) - y) < 6);
+    }
+  }
+});
+
 test('the light stays on the Olive Court sheet and meets each system at its entry point', () => {
-  const entries = [[730, 314], [1130, 439], [1057, 737], [1057, 737], [1177, 196], [1171, 740]];
+  const entries = [[730, 314], [1057, 737], [1057, 737], [1057, 737], [1177, 196], [1171, 740]];
   chapters.forEach(({ start }, i) => {
     const point = waypoints.find(([time]) => time >= start);
     assert.deepEqual(point.slice(1), entries[i]);

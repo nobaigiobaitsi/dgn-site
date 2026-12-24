@@ -16,7 +16,7 @@ export function make(parent, type, attrs = {}) {
 }
 export const opacity = (el, n) => (el.style.opacity = clamp(n).toFixed(3));
 
-// Track lengths are accumulated once. Each frame only advances the tip and stroke offsets.
+// Track lengths are accumulated once for both the sheet and its continuation into Projects.
 export function makeTrack(root, pts, weight = 1) {
   const g = make(root, 'g', { fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   const arc = pts.map(([time, x, y], i) => ({
@@ -27,27 +27,46 @@ export function makeTrack(root, pts, weight = 1) {
   }));
   for (let i = 1; i < arc.length; i++) arc[i].len += arc[i - 1].len;
   const total = arc[arc.length - 1].len;
-  const d = 'M' + arc.map((v) => v.x + ' ' + v.y).join('L');
-
+  // Paint only the visible stretch of the trail. Dashing the whole
+  // multi-storey route on every copy invalidated its full bounding box.
   const strokes = [
     [17, 0.1, '#ff9348', 0.93],
     [8, 0.27, '#ff9b48', 0.97],
     [3.3, 1, '#ffae65', 1],
     [1.3, 1, '#fff9ce', 1.04],
   ].map(([w, alpha, color, scale]) => {
-    const path = make(g, 'path', { d, stroke: color, opacity: alpha, 'stroke-width': w * weight });
+    const path = make(g, 'path', {
+      d: 'M' + arc[0].x + ' ' + arc[0].y,
+      stroke: color,
+      opacity: alpha,
+      'stroke-width': w * weight,
+    });
     return { path, scale };
   });
-  const tailSegments = Array.from({ length: 14 }, (_, i) => {
-    const strength = 1 - i / 14;
+  const tailSegments = Array.from({ length: 8 }, (_, i) => {
+    const strength = 1 - i / 8;
     return make(g, 'path', {
-      d,
       stroke: '#ffb160',
       opacity: strength * 0.93,
       'stroke-width': 3.3 * weight * strength,
       'stroke-linecap': 'butt',
     });
   });
+  function point(index, distance) {
+    const a = arc[index - 1], b = arc[index];
+    const k = part(a.len, b.len, distance);
+    return mix(a.x, b.x, k).toFixed(2) + ' ' + mix(a.y, b.y, k).toFixed(2);
+  }
+  function section(index, from, to) {
+    if (to <= 0) return '';
+    while (index > 1 && arc[index - 1].len >= to) index--;
+    let d = 'L' + point(index, to);
+    while (index > 1 && arc[index - 1].len > from) {
+      const corner = arc[--index];
+      d = 'L' + corner.x + ' ' + corner.y + d;
+    }
+    return 'M' + point(index, Math.max(0, from)) + d;
+  }
   return {
     g,
     total,
@@ -59,24 +78,69 @@ export function makeTrack(root, pts, weight = 1) {
         k = part(a.time, b.time, t),
         len = mix(a.len, b.len, k);
       for (const { path, scale } of strokes) {
-        const start = Math.max(0, len - (tail * 0.72) / scale);
-        path.setAttribute('stroke-dasharray', len - start + ' ' + (total + 1));
-        path.setAttribute('stroke-dashoffset', -start);
+        path.setAttribute('d', section(end, len - (tail * 0.72) / scale, len));
       }
       const piece = (tail * 0.28) / tailSegments.length;
       tailSegments.forEach((path, i) => {
-        const end = len - tail * 0.72 - piece * i;
-        const start = Math.max(0, end - piece);
-        path.setAttribute('stroke-dasharray', Math.max(0, end - start) + ' ' + (total + 1));
-        path.setAttribute('stroke-dashoffset', -start);
+        const to = len - tail * 0.72 - piece * i;
+        path.setAttribute('d', section(end, to - piece, to));
       });
       return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k) };
     },
   };
 }
+// Rasterize the small, fixed gradients once. Moving the light, dimming the
+// caption or switching on another lamp can then reuse the same pixels.
+export function prepareTextures(drawing, copy) {
+  const spot = drawing.querySelector('#bp-flare');
+  if (spot.hasAttribute('href')) return;
+  const tile = document.createElement('canvas');
+  const ctx = tile.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return;
+
+  tile.width = tile.height = 128;
+  const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  glow.addColorStop(0, '#fffadf');
+  glow.addColorStop(0.13, '#ffdc98d9');
+  glow.addColorStop(0.38, '#ff9d4652');
+  glow.addColorStop(1, '#fb8b1e00');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 128, 128);
+  spot.setAttribute('href', tile.toDataURL());
+
+  tile.width = tile.height = 192;
+  const shade = ctx.createRadialGradient(96, 96, 0, 96, 96, 96 * Math.SQRT2);
+  shade.addColorStop(0.12, '#061421ed');
+  shade.addColorStop(0.75, '#06142100');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, 192, 192);
+  copy.style.setProperty('--vignette', 'url("' + tile.toDataURL() + '")');
+
+  tile.width = 124;
+  tile.height = 170;
+  const beam = ctx.createLinearGradient(0, 0, 0, 170);
+  beam.addColorStop(0, '#ffdb9c87');
+  beam.addColorStop(1, '#ff983100');
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(56, 0);
+  ctx.lineTo(0, 170);
+  ctx.lineTo(124, 170);
+  ctx.lineTo(68, 0);
+  ctx.fill();
+  drawing.querySelector('#bp-led').setAttribute('href', tile.toDataURL());
+}
+
+export function flare(parent, x, y, radius) {
+  return make(parent, 'use', {
+    href: '#bp-flare',
+    transform: `translate(${x - radius} ${y - radius}) scale(${radius / 64})`,
+  });
+}
+
 export function glint(parent, withCross) {
   const g = make(parent, 'g');
-  make(g, 'circle', { r: 44, fill: 'url(#bp-flare)' });
+  flare(g, 0, 0, 44);
   make(g, 'circle', { r: 6, fill: '#fffbe5' });
   if (withCross)
     make(g, 'path', { d: 'M-24 0H-10M24 0H10M0 -24V-10M0 24V10', stroke: '#ffdf9a', 'stroke-width': 1.7 });

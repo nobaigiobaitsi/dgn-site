@@ -3,6 +3,7 @@ import { useLocale } from '../hooks/useLocale.js';
 import { Cover } from './Cover.jsx';
 import { Elevation } from './Elevation.jsx';
 import { chapters } from './chapters.js';
+import { travelScale } from './timing.js';
 import { mountJourney } from './mountJourney.js';
 import { AudioEngine } from './sound.js';
 
@@ -43,7 +44,7 @@ export function Journey({ portfolioRef, clean, onClean }) {
   const seek = (item) => player.current?.seek(item.at);
 
   return (
-    <div id="home" ref={section} className="journey active">
+    <div id="home" ref={section} className="journey active" style={{ '--travel': travelScale }}>
       <div className="journey-pin">
         <Cover
           split={split}

@@ -1,5 +1,6 @@
 import { chapters, chapterAt } from './chapters.js';
-import { clamp, part, mix, ease, opacity, put, make, makeTrack, glint } from './svg.js';
+import { clamp, part, mix, ease, opacity, put, make, makeTrack, glint, flare, prepareTextures } from './svg.js';
+import { playDuration, storyAt, travelAt } from './timing.js';
 import { createArtwork } from './artwork.js';
 import { waypoints } from './paths.js';
 import { createScore } from './sound.js';
@@ -15,6 +16,10 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     cover = $('#cover'),
     stage = $('#construction');
   const drawing = $('#elevation'),
+    topFade = $('.bp-top'),
+    baseFade = $('.bp-base'),
+    leftFade = $('.bp-left'),
+    light = $('.film-light'),
     lead = $('#project-bridge', portfolio);
   const start = $('.start-film'),
     rail = $('.slider-rail');
@@ -39,7 +44,9 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     frame = 0,
     lastTime = 0,
     layoutDirty = true;
-  let playPosition = 0;
+  let playPosition = 0,
+    sheetScale = 1,
+    playEnd = 0;
   let lastP = -1,
     lastExit = -1,
     lastState = '';
@@ -56,29 +63,39 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     sound?.enable(enabled);
   }
 
+  prepareTextures(drawing, copy);
   const artwork = createArtwork(drawing);
 
-  // Start at the exact object-fit crop of the cover. For portrait displays the
-  // drawing pulls back until the principal lines fit above the stage selector.
+  // Match the cover crop before pulling back to the construction drawing.
   function framing(p) {
     const portrait = width / height < 1.17 || (width <= 680 && height > 545);
     const s0 = Math.max(Math.min(width, 2 * height) / 1672, height / 941);
     const anchor = width >= 2 * height ? 1 : width <= 680 ? 0.675 : width <= 1020 ? 0.58 : 0.6;
     const x0 = (width - 1672 * s0) * anchor;
     const water = ease(0.366, 0.455, p) * (1 - ease(0.516, 0.594, p));
+    // Keep the footings above the control strip, then follow the columns up.
+    const foundation = ease(0.197, 0.246, p) * (1 - ease(0.255, 0.35, p));
     let s, x, y;
     if (portrait) {
-      s = Math.min(width / (1040 + 145 * water), (height * (0.595 - 0.052 * water)) / 941);
-      const focus = 1100 - 57 * water;
-      x = clamp(width * 0.5 - focus * s, Math.min(0, width - 1672 * s), Math.max(0, width - 1672 * s));
+      if (width <= 680) {
+        // The pavilion's footings start at x=0. Keep the whole sheet in
+        // frame on phones, including the pool and the final photograph.
+        s = width / 1672;
+        x = 0;
+      } else {
+        const wings = ease(0.198, 0.296, p) * (1 - ease(0.366, 0.455, p));
+        s = Math.min(width / (1040 + 210 * wings + 145 * water), (height * (0.595 - 0.052 * water)) / 941);
+        const focus = 1100 - 105 * wings - 57 * water;
+        x = clamp(width * 0.5 - focus * s, Math.min(0, width - 1672 * s), Math.max(0, width - 1672 * s));
+      }
       const compact = height < 750 && width <= 895;
-      y = height * ((compact ? 0.318 : 0.35) - 0.032 * water) - s * 460;
+      y = height * ((compact ? 0.318 : 0.35) - 0.032 * water - 0.068 * foundation) - s * 460;
     } else {
       s = Math.min(width / 1612, height / 928);
       x = width - 1672 * s;
       if (x < 0) x *= 0.58;
       const reflection = ease(0.9, 0.99, p);
-      y = (height - 941 * s) * 0.49 + height * (0.034 - 0.117 * water - 0.062 * reflection);
+      y = (height - 941 * s) * 0.49 + height * (0.034 - 0.15 * foundation - 0.117 * water - 0.062 * reflection);
     }
     const u = ease(0.058, 0.148, p);
     return { s: mix(s0, s, u), x: mix(x0, x, u), y: mix(0, y, u) };
@@ -88,18 +105,14 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     const water = ease(0.366, 0.435, p) * (1 - ease(0.514, 0.578, p));
     const landscape = width / height >= 1.17 && (width > 680 || height <= 545);
     copy.style.translate = '0 ' + -water * (landscape ? 0.208 : 0) * height + 'px';
-    stage.style.setProperty('--water', water.toFixed(3));
-    drawing.style.width = 1672 * f.s + 'px';
-    drawing.style.height = 941 * f.s + 'px';
-    drawing.style.transform = 'translate3d(' + f.x + 'px,' + f.y + 'px,0)';
-    drawing.style.setProperty('--fade-top', f.y > 0 ? Math.min(16, (f.y * 160) / height) + '%' : '0%');
-    drawing.style.setProperty('--fade-left', f.x > 0 ? Math.min(28, (f.x * 150) / width) + '%' : '0%');
-    drawing.style.setProperty(
-      '--fade-base',
-      f.y + 941 * f.s < height
-        ? Math.min(21 - 11 * water, ((height - f.y - f.s * 941) * 170) / height) + '%'
-        : '0%',
-    );
+    copy.style.setProperty('--water', water.toFixed(3));
+    light.style.setProperty('--water', water.toFixed(3));
+    // Keep the sheet at one layout size. Camera moves are composited transforms.
+    drawing.style.transform = `translate3d(${f.x}px,${f.y}px,0) scale(${f.s / sheetScale})`;
+    const gap = height - f.y - 941 * f.s;
+    topFade.style.transform = 'scaleY(' + clamp((f.y * 10) / height) + ')';
+    leftFade.style.transform = 'scaleX(' + clamp((f.x * 150) / (28 * width)) + ')';
+    baseFade.style.transform = 'scaleY(' + clamp((gap * 170) / (21 * height), 0, 1 - 11 * water / 21) + ')';
   }
   let bridge;
   function routeToProjects() {
@@ -159,7 +172,7 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
         pathLength: 1,
         'stroke-dasharray': 1,
       });
-      make(node, 'circle', { cx: x1, cy: y1, r: 16, fill: 'url(#bp-flare)' });
+      flare(node, x1, y1, 16);
       make(node, 'circle', { cx: x1, cy: y1, r: 3.4, fill: '#ffe7bd' });
       return (q) => {
         const u = ease(time - 0.012, time + 0.031, q);
@@ -190,6 +203,10 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     height = pin.clientHeight;
     span = Math.max(1, journey.offsetHeight - height);
     if (playing && previous > 1) playPosition *= span / previous;
+    playEnd = span + height - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72);
+    sheetScale = framing(0.17).s;
+    drawing.style.width = 1672 * sheetScale + 'px';
+    drawing.style.height = 941 * sheetScale + 'px';
     routeToProjects();
     lastP = lastExit = -1;
     layoutDirty = false;
@@ -213,9 +230,12 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
       onPlayback({ active, state });
       if (playingSound) sound.chord(active);
     }
+    if (p === lastP) return;
     markers.forEach((button, i) => {
       const end = chapters[i + 1]?.start ?? 1;
-      button.style.setProperty('--progress', part(chapters[i].start, end, p) * 100 + '%');
+      const value = part(chapters[i].start, end, p);
+      if (lastP < 0 || value !== part(chapters[i].start, end, lastP))
+        button.style.setProperty('--progress', value * 100 + '%');
     });
   }
 
@@ -239,6 +259,7 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
           $('.mode button[aria-pressed=true]', portfolio).focus({ preventScroll: true });
         }
       }
+      stage.inert = !shown;
       if (!shown) toggleSound(false);
     }
     captions(p);
@@ -253,21 +274,21 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
         opacity(rail, 1 - ease(0.001, 0.065, f));
         opacity(floor, 1 - ease(0.001, 0.045, f));
       }
-      cover.inert = p > 0.06;
-      cover.setAttribute('aria-hidden', String(p >= 0.095));
-      if (f > 0) {
-        positionSheet(f);
-        artwork.render(f);
-      }
+      if (lastP < 0 || (p > 0.06) !== (lastP > 0.06)) cover.inert = p > 0.06;
+      if (lastP < 0 || (p >= 0.095) !== (lastP >= 0.095))
+        cover.setAttribute('aria-hidden', String(p >= 0.095));
+      positionSheet(f);
+      artwork.render(f);
     }
     document.body.classList.toggle('filming', p > 0.038 && q < 0.62);
-    stage.setAttribute('aria-hidden', String(p < 0.003 || q > 0.985));
-    stage.inert = !shown;
+    const hidden = p < 0.003 || q > 0.985;
+    if (lastP < 0 || hidden !== (lastP < 0.003 || lastExit > 0.985))
+      stage.setAttribute('aria-hidden', String(hidden));
     const enter = ease(0.057, 0.107, p);
     opacity(copy, enter * (1 - ease(0, width <= 680 ? 0.102 : 0.205, q)));
     opacity(controls, enter * (1 - ease(0.015, 0.105, q)));
     if (q > 0 || (lastExit > 0 && p === 1)) artwork.exit(q);
-    bridge(reduced ? (q > 0.25 ? 4 : 0) : q);
+    if (q !== lastExit) bridge(reduced ? (q > 0.25 ? 4 : 0) : q);
     lastP = p;
     lastExit = q;
   }
@@ -288,7 +309,12 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
   }
   function seek(target) {
     stop();
-    seeking = { from: window.scrollY / span, target, time: 0, duration: motion.matches ? 0 : 650 };
+    seeking = {
+      from: window.scrollY / span,
+      target: travelAt(target),
+      time: 0,
+      duration: motion.matches ? 0 : 650,
+    };
     queue();
   }
   function run() {
@@ -299,8 +325,9 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     seeking = null;
     playing = true;
     lastTime = 0;
-    playPosition = window.scrollY >= span * 0.983 ? span * 0.066 : window.scrollY;
-    if (window.scrollY >= span * 0.983) window.scrollTo({ top: span * 0.066, behavior: 'instant' });
+    const replay = window.scrollY >= span * travelAt(0.983);
+    playPosition = replay ? span * travelAt(0.066) : window.scrollY;
+    if (replay) window.scrollTo({ top: playPosition, behavior: 'instant' });
     queue();
   }
   function tick(now) {
@@ -308,7 +335,6 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
     lastTime = now;
     frame = 0;
     if (layoutDirty) resize();
-    y = window.scrollY;
     if (seeking) {
       const s = seeking;
       s.time += dt;
@@ -316,26 +342,24 @@ export function mountJourney({ journey, portfolio, split, onPlayback, onSound })
       if (s.time >= s.duration) seeking = null;
       window.scrollTo({ top: y, behavior: 'instant' });
     } else if (playing) {
-      const end =
-        span + height - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || '72');
       y = playPosition = Math.min(
-        end,
-        playPosition + dt * (playPosition < span ? span / 20500 : height / 3500),
+        playEnd,
+        playPosition + dt * (playPosition < span ? span / playDuration : height / 3500),
       );
       window.scrollTo({ top: y, behavior: 'instant' });
-      if (y >= end - 0.6) {
+      if (y >= playEnd - 0.6) {
         playing = false;
         if (controls.contains(document.activeElement) || document.activeElement === document.body)
           $('.mode button[aria-pressed=true]', portfolio).focus({ preventScroll: true });
       }
-    }
+    } else y = window.scrollY;
     const target = clamp(y / span),
       q = clamp((y - span) / height, 0, 12);
     const diff = Math.abs(target - pos);
     if (!motion.matches && !playing && !seeking && y < span && y > 0 && diff > 0.00012 && diff < 0.26) {
       pos = mix(pos, target, 1 - Math.exp(-dt / 57));
     } else pos = target;
-    paint(pos, q);
+    paint(storyAt(pos), q);
     if (playing || seeking || pos !== target) queue();
     else lastTime = 0;
   }
